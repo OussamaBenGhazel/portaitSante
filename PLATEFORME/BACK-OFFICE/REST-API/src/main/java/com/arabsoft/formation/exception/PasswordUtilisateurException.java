@@ -1,4 +1,4 @@
-package com.arabsoft.specifique.digimeh.exception;
+package com.arabsoft.formation.exception;
 
 public class PasswordUtilisateurException extends Exception {
     

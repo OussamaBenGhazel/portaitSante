@@ -1,4 +1,4 @@
-package com.arabsoft.specifique.digimeh.model.framework;
+package com.arabsoft.formation.model.framework;
 
 public enum VersionStatus {
     DRAFT,

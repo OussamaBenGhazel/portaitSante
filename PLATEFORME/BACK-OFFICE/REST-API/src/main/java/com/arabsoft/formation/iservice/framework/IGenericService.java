@@ -1,8 +1,8 @@
-package com.arabsoft.specifique.digimeh.iservice.framework;
+package com.arabsoft.formation.iservice.framework;
 
 import java.util.List;
 
-import com.arabsoft.specifique.digimeh.model.framework.ObjetPersistant;
+import com.arabsoft.formation.model.framework.ObjetPersistant;
 
 public interface IGenericService<T extends ObjetPersistant> {
 

@@ -1,7 +1,7 @@
-package com.arabsoft.specifique.digimeh.model.framework;
+package com.arabsoft.formation.model.framework;
 
 import org.springframework.http.HttpHeaders;
-import com.arabsoft.specifique.digimeh.exception.BusinessException;
+import com.arabsoft.formation.exception.BusinessException;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

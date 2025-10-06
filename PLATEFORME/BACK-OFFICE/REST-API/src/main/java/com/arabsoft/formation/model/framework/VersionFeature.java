@@ -1,4 +1,4 @@
-package com.arabsoft.specifique.digimeh.model.framework;
+package com.arabsoft.formation.model.framework;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

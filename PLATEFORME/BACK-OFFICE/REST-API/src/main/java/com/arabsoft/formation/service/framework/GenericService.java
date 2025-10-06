@@ -1,11 +1,11 @@
-package com.arabsoft.specifique.digimeh.service.framework;
+package com.arabsoft.formation.service.framework;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.arabsoft.specifique.digimeh.model.framework.ObjetPersistant;
+import com.arabsoft.formation.model.framework.ObjetPersistant;
 
 public class GenericService<T extends ObjetPersistant, TData extends JpaRepository<T, Long>> {
 

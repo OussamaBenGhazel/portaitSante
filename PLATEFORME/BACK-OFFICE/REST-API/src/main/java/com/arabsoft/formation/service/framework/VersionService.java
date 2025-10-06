@@ -1,4 +1,4 @@
-package com.arabsoft.specifique.digimeh.service.framework;
+package com.arabsoft.formation.service.framework;
 
 import java.io.IOException;
 import java.util.List;
@@ -8,8 +8,8 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.arabsoft.specifique.digimeh.iservice.framework.IVersionService;
-import com.arabsoft.specifique.digimeh.model.framework.Version;
+import com.arabsoft.formation.iservice.framework.IVersionService;
+import com.arabsoft.formation.model.framework.Version;
 
 @Service
 public class VersionService implements IVersionService{

@@ -1,4 +1,4 @@
-package com.arabsoft.specifique.digimeh.controller.framework;
+package com.arabsoft.formation.controller.framework;
 
 import java.util.List;
 
@@ -8,9 +8,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.arabsoft.specifique.digimeh.iservice.framework.IVersionService;
-import com.arabsoft.specifique.digimeh.model.framework.ObjetRetour;
-import com.arabsoft.specifique.digimeh.model.framework.Version;
+import com.arabsoft.formation.iservice.framework.IVersionService;
+import com.arabsoft.formation.model.framework.ObjetRetour;
+import com.arabsoft.formation.model.framework.Version;
 @RestController
 @RequestMapping(value = "/api/v1/version")
 public class VersionController {
