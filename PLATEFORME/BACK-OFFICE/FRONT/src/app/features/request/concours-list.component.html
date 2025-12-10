@@ -1,0 +1,66 @@
+<div class="concours-page">
+    <div class="concours-topbar">
+        <div class="topbar-title">{{ bundle.concoursPageTitle }}</div>
+    </div>
+
+    <div class="concours-container" dir="rtl">
+        <div class="surface-card p-5 shadow-3 border-round">
+            <div *ngIf="loading" class="text-center py-6">
+                <i class="pi pi-spin pi-spinner" style="font-size: 3rem; color: var(--primary-color)"></i>
+            </div>
+
+            <div *ngIf="!loading && concours.length === 0" class="text-center py-6">
+                <i class="pi pi-info-circle mb-3" style="font-size: 3rem; color: var(--text-color-secondary)"></i>
+                <p class="text-2xl text-600">{{ bundle.noConcoursAvailable }}</p>
+            </div>
+
+            <div *ngIf="!loading && concours.length > 0" class="concours-list">
+                <div *ngFor="let item of concours; let i = index" class="concour-item p-4 mb-4 border-round">
+                    <!-- Status Badge -->
+                    <div class="status-badge" [class.status-open]="isOpen(item)" [class.status-closed]="!isOpen(item)">
+                        {{ isOpen(item) ? bundle.statusOpen : bundle.statusClosed }}
+                    </div>
+
+                    <div class="flex align-items-center gap-3 mb-3">
+                        <div class="concour-number">{{ i + 1 }}</div>
+                        <h3 class="text-2xl font-semibold m-0 text-900">
+                            {{ bundle.concoursPrefix }} {{ item.filiaire }} {{ bundle.rankPrefix }} {{ item.rang }} {{
+                            bundle.yearPrefix }} {{ item.annee }}
+                        </h3>
+                    </div>
+
+                    <!-- Days Remaining (only show if open) -->
+                    <div *ngIf="isOpen(item) && item.dateCloture" class="days-remaining mb-3">
+                        <i class="pi pi-clock"></i>
+                        <span>{{ bundle.daysRemainingLabel }}: {{ getDaysRemaining(item) }} {{ bundle.dayLabel }}</span>
+                    </div>
+
+                    <p class="text-lg mb-3 text-700">
+                        {{ bundle.registrationInstruction }}
+                    </p>
+
+                    <div class="flex justify-content-end gap-2">
+                        <!-- Registration Button - enabled when OPEN -->
+                        <button type="button" (click)="onRegister(item)" [disabled]="!isOpen(item)"
+                            class="registration-button">
+                            <i class="pi pi-external-link mr-2"></i>
+                            {{ bundle.registrationLink }}
+                        </button>
+
+                        <!-- Check Status Button - enabled when CLOSED -->
+                        <button type="button" (click)="onCheckStatus(item)" [disabled]="isOpen(item)"
+                            class="status-button p-button p-button-outlined">
+                            <i class="pi pi-file-check mr-2"></i>
+                            {{ bundle.checkStatusButton }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Authentication Dialog -->
+<app-auth-dialog [(visible)]="showAuthDialog" [numAvis]="selectedConcourForAuth?.numAvis || ''"
+    (authSuccess)="onAuthSuccess($event)">
+</app-auth-dialog>

@@ -10,7 +10,7 @@
     transition: left $transitionDuration;
     display: flex;
     align-items: center;
-    box-shadow: 0px 3px 5px rgba(0,0,0,.02), 0px 0px 2px rgba(0,0,0,.05), 0px 1px 4px rgba(0,0,0,.08);
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, .02), 0px 0px 2px rgba(0, 0, 0, .05), 0px 1px 4px rgba(0, 0, 0, .08);
 
     .layout-topbar-logo {
         display: flex;
@@ -62,8 +62,14 @@
         }
     }
 
+    .layout-topbar-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
     .layout-menu-button {
-        margin-left: 2rem;
+        margin-left: auto;
     }
 
     .layout-topbar-menu-button {
@@ -82,6 +88,55 @@
 
         .layout-topbar-button {
             margin-left: 1rem;
+        }
+    }
+
+    .topbar-menu-btn {
+        margin-left: auto;
+    }
+
+    .logout-container {
+        position: absolute;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+    }
+
+    .logout-button {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #306998 !important;
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 8px !important;
+        padding: 0.6rem 1.2rem !important;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease !important;
+        white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+        &:hover {
+            background-color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .logout-text {
+            color: #306998;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        i {
+            color: #306998;
+            font-size: 1.1rem;
         }
     }
 }
@@ -111,7 +166,7 @@
             position: absolute;
             flex-direction: column;
             background-color: var(--surface-overlay);
-            box-shadow: 0px 3px 5px rgba(0,0,0,.02), 0px 0px 2px rgba(0,0,0,.05), 0px 1px 4px rgba(0,0,0,.08);
+            box-shadow: 0px 3px 5px rgba(0, 0, 0, .02), 0px 0px 2px rgba(0, 0, 0, .05), 0px 1px 4px rgba(0, 0, 0, .08);
             border-radius: 12px;
             padding: 1rem;
             right: 2rem;

@@ -1,0 +1,35 @@
+<p-dialog [(visible)]="visible" [modal]="true" [closable]="true" [draggable]="false"
+    [header]="bundle['auth.dialogTitle'] || 'تسجيل الدخول'" [style]="{width: '450px'}" styleClass="auth-dialog"
+    (onHide)="closeDialog()">
+
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()" dir="rtl">
+        <div class="field mb-4">
+            <label for="numId" class="block mb-2 font-semibold">
+                {{ bundle['auth.nationalIdLabel'] || 'ب.ت.و' }}
+            </label>
+            <input id="numId" type="text" pInputText formControlName="numId" class="w-full" maxlength="8"
+                [class.ng-invalid]="authForm.get('numId')?.invalid && authForm.get('numId')?.touched"
+                [class.ng-dirty]="authForm.get('numId')?.touched" />
+            <small class="p-error block mt-1" *ngIf="getErrorMessage('numId')">
+                {{ getErrorMessage('numId') }}
+            </small>
+        </div>
+
+        <div class="field mb-4">
+            <label for="mdp" class="block mb-2 font-semibold">
+                {{ bundle['auth.passwordLabel'] || 'كلمة السر' }}
+            </label>
+            <input id="mdp" type="password" pInputText formControlName="mdp" class="w-full"
+                [class.ng-invalid]="authForm.get('mdp')?.invalid && authForm.get('mdp')?.touched"
+                [class.ng-dirty]="authForm.get('mdp')?.touched" />
+            <small class="p-error block mt-1" *ngIf="getErrorMessage('mdp')">
+                {{ getErrorMessage('mdp') }}
+            </small>
+        </div>
+
+        <div class="flex justify-content-end gap-2">
+            <button type="submit" pButton [label]="bundle['auth.loginButton'] || 'دخول'" [loading]="loading"
+                [disabled]="authForm.invalid" class="login-button"></button>
+        </div>
+    </form>
+</p-dialog>

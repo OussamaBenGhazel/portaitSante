@@ -1,0 +1,278 @@
+<div class="surface-card p-4 shadow-2 border-round" dir="rtl">
+  <p-toast position="top-right"></p-toast>
+  <form [formGroup]="form" class="grid">
+
+    <ng-container *ngIf="showMeta">
+      <div class="col-12 md:col-6">
+        <label class="block mb-2">{{ bundle.requestNumber }}</label>
+        <input pInputText formControlName="requestNumber" class="w-full" />
+      </div>
+      <div class="col-12 md:col-6">
+        <label class="block mb-2">{{ bundle.requestStatus }}</label>
+        <input pInputText formControlName="requestStatus" class="w-full" />
+      </div>
+    </ng-container>
+
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.firstName }}</label>
+      <input pInputText formControlName="firstName" class="w-full" />
+      <small class="p-error" *ngIf="form.get('firstName')?.touched && form.get('firstName')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('firstName')?.touched && form.get('firstName')?.hasError('pattern')">{{
+        bundle.arabicOnly }}</small>
+    </div>
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.firstNameFr }}</label>
+      <input pInputText formControlName="firstNameFr" class="w-full" />
+      <small class="p-error"
+        *ngIf="form.get('firstNameFr')?.touched && form.get('firstNameFr')?.hasError('required')">{{ bundle.required
+        }}</small>
+      <small class="p-error" *ngIf="form.get('firstNameFr')?.touched && form.get('firstNameFr')?.hasError('pattern')">{{
+        bundle.patternFr }}</small>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.lastName }}</label>
+      <input pInputText formControlName="lastName" class="w-full" />
+      <small class="p-error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.hasError('pattern')">{{
+        bundle.arabicOnly }}</small>
+    </div>
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.lastNameFr }}</label>
+      <input pInputText formControlName="lastNameFr" class="w-full" />
+      <small class="p-error" *ngIf="form.get('lastNameFr')?.touched && form.get('lastNameFr')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('lastNameFr')?.touched && form.get('lastNameFr')?.hasError('pattern')">{{
+        bundle.patternFr }}</small>
+    </div>
+
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.birthDate }}</label>
+      <div class="flex gap-2">
+        <p-dropdown [options]="birthDays" [(ngModel)]="selectedBirthDay" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.dayPlaceholder'] || 'يوم'" (onChange)="updateDate('birth')" class="w-full"
+          [style]="{'width':'100%'}"></p-dropdown>
+        <p-dropdown [options]="months" [(ngModel)]="selectedBirthMonth" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.monthPlaceholder'] || 'شهر'" (onChange)="updateDaysOptions('birth')"
+          class="w-full" [style]="{'width':'100%'}"></p-dropdown>
+        <p-dropdown [options]="years" [(ngModel)]="selectedBirthYear" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.yearPlaceholder'] || 'سنة'" (onChange)="updateDaysOptions('birth')" class="w-full"
+          [style]="{'width':'100%'}"></p-dropdown>
+      </div>
+      <small class="p-error" *ngIf="form.get('birthDate')?.touched && form.get('birthDate')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('birthDate')?.touched && form.get('birthDate')?.hasError('underAge')">{{
+        bundle.ageUnder18 }}</small>
+    </div>
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.placeOfBirth }}</label>
+      <input pInputText formControlName="placeOfBirth" class="w-full" />
+      <small class="p-error"
+        *ngIf="form.get('placeOfBirth')?.touched && form.get('placeOfBirth')?.hasError('required')">{{ bundle.required
+        }}</small>
+      <small class="p-error"
+        *ngIf="form.get('placeOfBirth')?.touched && form.get('placeOfBirth')?.hasError('pattern')">{{ bundle.arabicOnly
+        }}</small>
+    </div>
+    <div class="col-12 md:col-2">
+      <label class="block mb-2">{{ bundle.gender }}</label>
+      <p-dropdown [options]="genderOptions" optionLabel="label" optionValue="value" formControlName="gender"
+        styleClass="w-full"></p-dropdown>
+      <small class="p-error" *ngIf="form.get('gender')?.touched && form.get('gender')?.hasError('required')">{{
+        bundle.required }}</small>
+    </div>
+    <div class="col-12 md:col-2">
+      <label class="block mb-2">{{ bundle.maritalStatus }}</label>
+      <p-dropdown [options]="maritalOptions" optionLabel="label" optionValue="value" formControlName="maritalStatus"
+        styleClass="w-full"></p-dropdown>
+      <small class="p-error"
+        *ngIf="form.get('maritalStatus')?.touched && form.get('maritalStatus')?.hasError('required')">{{ bundle.required
+        }}</small>
+    </div>
+
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.nationalId }}</label>
+      <input pInputText formControlName="nationalId" class="w-full" />
+      <small class="p-error" *ngIf="form.get('nationalId')?.touched && form.get('nationalId')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('nationalId')?.touched && form.get('nationalId')?.hasError('pattern')">{{
+        bundle.nationalId8digits }}</small>
+      <small class="p-error"
+        *ngIf="form.get('nationalId')?.touched && form.get('nationalId')?.hasError('nationalIdExists')">{{
+        bundle.nationalIdExists }}</small>
+    </div>
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.idIssueDate }}</label>
+      <div class="flex gap-2">
+        <p-dropdown [options]="idDays" [(ngModel)]="selectedIdDay" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.dayPlaceholder'] || 'يوم'" (onChange)="updateDate('id')" class="w-full"
+          [style]="{'width':'100%'}"></p-dropdown>
+        <p-dropdown [options]="months" [(ngModel)]="selectedIdMonth" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.monthPlaceholder'] || 'شهر'" (onChange)="updateDaysOptions('id')" class="w-full"
+          [style]="{'width':'100%'}"></p-dropdown>
+        <p-dropdown [options]="years" [(ngModel)]="selectedIdYear" [ngModelOptions]="{standalone: true}"
+          [placeholder]="bundle['date.yearPlaceholder'] || 'سنة'" (onChange)="updateDaysOptions('id')" class="w-full"
+          [style]="{'width':'100%'}"></p-dropdown>
+      </div>
+      <small class="p-error"
+        *ngIf="form.get('idIssueDate')?.touched && form.get('idIssueDate')?.hasError('required')">{{ bundle.required
+        }}</small>
+      <small class="p-error"
+        *ngIf="form.get('idIssueDate')?.touched && form.get('idIssueDate')?.hasError('afterToday')">{{
+        bundle.beforeToday }}</small>
+      <small class="p-error"
+        *ngIf="form.get('idIssueDate')?.touched && form.get('idIssueDate')?.hasError('idIssueTooEarly')">{{
+        bundle.idIssue18YearsAfterBirth }}</small>
+    </div>
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.idIssuePlace }}</label>
+      <input pInputText formControlName="idIssuePlace" class="w-full" />
+      <small class="p-error"
+        *ngIf="form.get('idIssuePlace')?.touched && form.get('idIssuePlace')?.hasError('required')">{{ bundle.required
+        }}</small>
+      <small class="p-error"
+        *ngIf="form.get('idIssuePlace')?.touched && form.get('idIssuePlace')?.hasError('pattern')">{{ bundle.arabicOnly
+        }}</small>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.phone }}</label>
+      <input pInputText formControlName="phone" class="w-full" />
+      <small class="p-error" *ngIf="form.get('phone')?.touched && form.get('phone')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('phone')?.touched && form.get('phone')?.hasError('pattern')">{{
+        bundle.nationalId8digits }}</small>
+      <small class="p-error" *ngIf="form.get('phone')?.touched && form.get('phone')?.hasError('phoneExists')">{{
+        bundle.phoneExists }}</small>
+    </div>
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.email }}</label>
+      <input pInputText formControlName="email" class="w-full" />
+      <small class="p-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('pattern')">{{
+        bundle.emailInvalid }}</small>
+      <small class="p-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('emailExists')">{{
+        bundle.emailExists }}</small>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.address }}</label>
+      <input pInputText formControlName="address" class="w-full" />
+      <small class="p-error" *ngIf="form.get('address')?.touched && form.get('address')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('address')?.touched && form.get('address')?.hasError('pattern')">{{
+        bundle.arabicOnly }}</small>
+    </div>
+    <div class="col-12 md:col-6">
+      <label class="block mb-2">{{ bundle.addressFr }}</label>
+      <input pInputText formControlName="addressFr" class="w-full" />
+      <small class="p-error" *ngIf="form.get('addressFr')?.touched && form.get('addressFr')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="form.get('addressFr')?.touched && form.get('addressFr')?.hasError('pattern')">{{
+        bundle.patternFr }}</small>
+    </div>
+
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.state }}</label>
+      <div class="flex gap-2">
+        <input pInputText formControlName="stateCode" style="width: 6rem;" [readonly]="true" />
+        <button pButton type="button" icon="pi pi-search" (click)="openWilayaDialog()" class="p-button-text"></button>
+        <input pInputText formControlName="stateName" class="flex-1 w-full" />
+      </div>
+      <small class="p-error" *ngIf="form.get('stateCode')?.touched && form.get('stateCode')?.hasError('required')">{{
+        bundle.required }}</small>
+    </div>
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.delegation }}</label>
+      <div class="flex gap-2">
+        <input pInputText formControlName="delegationCode" style="width: 6rem;" [readonly]="true" />
+        <button pButton type="button" icon="pi pi-search" (click)="openDelegationDialog()"
+          class="p-button-text"></button>
+        <input pInputText formControlName="delegationName" class="flex-1 w-full" />
+      </div>
+      <small class="p-error"
+        *ngIf="form.get('delegationCode')?.touched && form.get('delegationCode')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="delegationPrereqError">{{ prereqMsg.delegationNeedsState }}</small>
+    </div>
+    <div class="col-12 md:col-4">
+      <label class="block mb-2">{{ bundle.postalCode }}</label>
+      <div class="flex gap-2">
+        <input pInputText formControlName="postalCode" style="width: 6rem;" [readonly]="true" />
+        <button pButton type="button" icon="pi pi-search" (click)="openPostalDialog()" class="p-button-text"></button>
+        <input pInputText formControlName="postalName" class="flex-1 w-full" />
+      </div>
+      <small class="p-error" *ngIf="form.get('postalCode')?.touched && form.get('postalCode')?.hasError('required')">{{
+        bundle.required }}</small>
+      <small class="p-error" *ngIf="postalPrereqError">{{ prereqMsg.postalNeedsDelegation }}</small>
+    </div>
+
+    <div class="col-12 mt-3 text-left">
+      <button pButton type="button" [disabled]="!form.valid" [label]="bundle.nextButton" icon="pi pi-arrow-left"
+        iconPos="right" (click)="onSubmit()" class="registration-button"></button>
+    </div>
+  </form>
+
+  <p-dialog [(visible)]="wilayaDialog" [modal]="true" [style]="{width: '40rem'}" header="{{ bundle.state }}">
+    <p-table [value]="wilayas" [paginator]="true" [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>الرمز</th>
+          <th>الاسم</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{row.code}}</td>
+          <td>{{row.name}}</td>
+          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'"
+              (click)="selectWilaya(row)" class="select-button"></button></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-dialog>
+
+  <p-dialog [(visible)]="delegationDialog" [modal]="true" [style]="{width: '40rem'}" header="{{ bundle.delegation }}">
+    <p-table [value]="delegations" [paginator]="true" [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>الرمز</th>
+          <th>الاسم</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{row.code}}</td>
+          <td>{{row.name}}</td>
+          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'"
+              (click)="selectDelegation(row)" class="select-button"></button></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-dialog>
+
+  <p-dialog [(visible)]="postalDialog" [modal]="true" [style]="{width: '40rem'}" header="{{ bundle.postalCode }}">
+    <p-table [value]="postals" [paginator]="true" [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>الرمز</th>
+          <th>الاسم</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{row.code}}</td>
+          <td>{{row.name}}</td>
+          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'"
+              (click)="selectPostal(row)" class="select-button"></button></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-dialog>
+</div>

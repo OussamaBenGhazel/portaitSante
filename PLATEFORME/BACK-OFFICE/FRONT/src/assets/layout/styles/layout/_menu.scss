@@ -6,12 +6,27 @@
     overflow-y: auto;
     user-select: none;
     top: 7rem;
-    left: 2rem;
-    transition: transform $transitionDuration, left $transitionDuration;
-    background-color: var(--surface-overlay);
+    right: 2rem;
+    transition: transform $transitionDuration, right $transitionDuration;
+    background-color: #ffffff;
     border-radius: $borderRadius;
     padding: 0.5rem 1.5rem;
     box-shadow: 0px 3px 5px rgba(0, 0, 0, .02), 0px 0px 2px rgba(0, 0, 0, .05), 0px 1px 4px rgba(0, 0, 0, .08);
+}
+
+@media (max-width: 1400px) {
+    .layout-sidebar {
+        right: 0;
+        transform: translateX(100%);
+        border-radius: 0;
+        top: 5rem;
+        height: calc(100vh - 5rem);
+    }
+
+    .layout-overlay-active .layout-sidebar,
+    .layout-mobile-active .layout-sidebar {
+        transform: translateX(0);
+    }
 }
 
 .layout-menu {

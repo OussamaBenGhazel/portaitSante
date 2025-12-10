@@ -1,0 +1,88 @@
+:host {
+    display: block
+}
+
+.cert-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cert-controls .p-dropdown {
+    flex: 1;
+    min-width: 280px;
+}
+
+.cert-controls ::ng-deep .p-fileupload {
+    flex: 0 0 auto;
+}
+
+.cert-controls ::ng-deep .p-fileupload .p-button {
+    background: linear-gradient(135deg, #5a9fd4, #306998) !important;
+    border-color: #5a9fd4 !important;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(90, 159, 212, 0.3);
+    transition: all 0.3s ease;
+}
+
+.cert-controls ::ng-deep .p-fileupload .p-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(90, 159, 212, 0.4);
+    background: linear-gradient(135deg, #6ab9e4, #4079a8) !important;
+}
+
+.cert-table ::ng-deep .p-datatable-thead>tr>th {
+    text-align: center
+}
+
+.cert-table ::ng-deep .p-datatable-tbody>tr>td {
+    text-align: center
+}
+
+.text-left {
+    direction: rtl;
+    text-align: left
+}
+
+::ng-deep .cert-controls .p-dropdown {
+    position: relative;
+}
+
+::ng-deep .cert-controls .p-dropdown .p-dropdown-clear-icon {
+    left: auto !important;
+    right: 1rem !important;
+    z-index: 10;
+}
+
+::ng-deep .cert-controls .p-dropdown .p-dropdown-label {
+    padding-right: 2.5rem !important;
+}
+
+
+::ng-deep .registration-button {
+    background: linear-gradient(135deg, #5a9fd4, #306998) !important;
+    border: none !important;
+    color: white !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 25px !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(90, 159, 212, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+::ng-deep .registration-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(90, 159, 212, 0.4) !important;
+    background: linear-gradient(135deg, #6ab9e4, #4079a8) !important;
+}
+
+::ng-deep .registration-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

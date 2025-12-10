@@ -1,14 +1,490 @@
-/* You can add global styles to this file, and also import other style files */
-
-$gutter: 1rem; //for primeflex grid system
+$gutter: 1rem;
 @import "assets/layout/styles/layout/layout.scss";
-
-/* PrimeNG */
 @import "../node_modules/primeng/resources/primeng.min.css";
 @import "../node_modules/primeflex/primeflex.scss";
 @import "../node_modules/primeicons/primeicons.css";
 
-/* Demos */
-@import "assets/demo/styles/flags/flags.css";
-@import "assets/demo/styles/badges.scss";
-@import "assets/demo/styles/code.scss";
+:root {
+  --brand-primary: #306998;
+  --brand-primary-light: #5a9fd4;
+  --brand-secondary: #4079a8;
+  --color-success: #28a745;
+  --color-error: #dc2626;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.layout-topbar-professional {
+  display: flex;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: transparent;
+  animation: topbarSlideDown 0.5s var(--transition-base);
+
+  --topbar-sidebar-width: 380px;
+  --topbar-clip-offset: 40px;
+
+  @keyframes topbarSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .topbar-sidebar-match {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 4rem 0 1.5rem;
+    background: #ffffff;
+    min-width: var(--topbar-sidebar-width);
+    width: var(--topbar-sidebar-width);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    clip-path: polygon(0 0,
+        calc(100% - var(--topbar-clip-offset)) 0,
+        100% 100%,
+        0% 100%);
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      transition: all var(--transition-base);
+
+      &:hover {
+        transform: scale(1.05);
+
+        img {
+          animation: logoBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+      }
+
+      @keyframes logoBounce {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        transition: all var(--transition-base);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+
+      .logo-text {
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: #1f2937;
+        letter-spacing: 0.5px;
+        background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+
+    .topbar-menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: absolute;
+      right: 45px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        transform: translateY(-50%) scale(1.15) rotate(90deg);
+        background: #f3f4f6;
+        box-shadow: 0 4px 16px rgba(30, 90, 125, 0.3);
+        border-color: #1e5a7d;
+      }
+
+      &:active {
+        transform: translateY(-50%) scale(0.95) rotate(90deg);
+      }
+
+      i {
+        font-size: 1.125rem;
+        transition: all var(--transition-fast);
+      }
+    }
+  }
+
+  .topbar-main-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 1.5rem 0 2.5rem;
+    position: relative;
+    background: linear-gradient(135deg, #5a9fd4 0%, #306998 100%);
+    margin-left: calc(-1 * var(--topbar-clip-offset));
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .topbar-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(90, 159, 212, 0.85) 0%, rgba(48, 105, 152, 0.92) 100%);
+      z-index: 1;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+          radial-gradient(ellipse 800px 120px at 20% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+          radial-gradient(ellipse 600px 100px at 60% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+          radial-gradient(ellipse 500px 90px at 85% 70%, rgba(255, 255, 255, 0.22) 0%, transparent 50%),
+          radial-gradient(ellipse 400px 80px at 40% 80%, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
+        transform: rotate(-2deg);
+        pointer-events: none;
+        animation: paintFloatInside 8s ease-in-out infinite;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.15) 50%,
+            transparent 70%);
+        animation: shimmerMove 6s linear infinite;
+        pointer-events: none;
+      }
+    }
+
+    .topbar-mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all var(--transition-fast);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+
+      i {
+        font-size: 1.25rem;
+      }
+    }
+
+    .topbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 10;
+
+      .topbar-user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 1rem;
+        backdrop-filter: blur(10px);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all var(--transition-base);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.15);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-info {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          margin-right: 0.5rem;
+
+          .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.2;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+          }
+
+          .user-role {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.2;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+          }
+        }
+
+        .user-avatar {
+          ::ng-deep .p-avatar {
+            width: 40px;
+            height: 40px;
+            transition: all var(--transition-base);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+            &:hover {
+              transform: scale(1.1) rotate(5deg);
+              box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            }
+
+            .p-avatar-text {
+              font-size: 0.95rem;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            }
+
+            .p-avatar-image {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: 50%;
+            }
+          }
+        }
+      }
+
+      .topbar-logout-btn {
+        width: 40px;
+        height: 40px;
+        color: #ffffff !important;
+        transition: all var(--transition-base);
+
+        &:hover {
+          transform: translateY(-2px) rotate(-10deg);
+          filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
+        }
+
+        i {
+          font-size: 1.125rem;
+        }
+      }
+    }
+  }
+}
+
+@keyframes paintFloatInside {
+
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: rotate(-1deg) scale(1.05);
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmerMove {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+
+@media screen and (max-width: 1200px) {
+  .layout-topbar-professional {
+    --topbar-sidebar-width: 320px;
+    --topbar-clip-offset: 35px;
+  }
+}
+
+
+.layout-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1rem;
+  background: linear-gradient(90deg, #5a9fd4 0%, #306998 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  direction: rtl;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .layout-menu-button {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #306998 !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    width: 42px !important;
+    height: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: #ffffff !important;
+      transform: scale(1.1) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+  }
+
+  .layout-main-container {
+    background: #f8fafc;
+  }
+
+  .surface-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #306998 !important;
+  }
+
+  .text-primary {
+    color: #306998 !important;
+  }
+
+  table thead tr,
+  .p-datatable .p-datatable-thead>tr {
+    background: linear-gradient(90deg, #5a9fd4 0%, #306998 100%) !important;
+  }
+
+  table th,
+  .p-datatable .p-datatable-thead>tr>th {
+    background: transparent !important;
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .btn-primary-custom,
+  .p-button-primary,
+  button.p-button.p-button-primary {
+    background: linear-gradient(135deg, #5a9fd4 0%, #306998 100%) !important;
+    border: none !important;
+    color: white !important;
+  }
+
+  .p-toast .p-toast-message.p-toast-message-success {
+    background-color: #4caf50;
+    border-width: 0 0 0 6px;
+    color: #ffffff;
+  }
+
+  .p-toast .p-toast-message.p-toast-message-error {
+    background-color: #f44336;
+    border-width: 0 0 0 6px;
+    color: #ffffff;
+  }
+
+  .registration-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 2rem !important;
+    background: linear-gradient(135deg, #5a9fd4, #306998) !important;
+    color: white !important;
+    border-radius: 25px !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(90, 159, 212, 0.3) !important;
+    border: none !important;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .registration-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(90, 159, 212, 0.4) !important;
+    background: linear-gradient(135deg, #6ab9e4, #4079a8) !important;
+  }
+
+  .registration-button:active {
+    transform: translateY(0);
+  }
+
+  .registration-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+}
