@@ -103,6 +103,9 @@ export class RequestFormComponent implements OnInit {
       return actualYears < 18 ? { idIssueTooEarly: true } : null;
     };
     const arabicPattern = /^[\u0600-\u06FF\s]+$/;
+    const arabicWithNumbersPattern = /^[\u0600-\u06FF0-9\s]+$/;
+    const frenchPattern = /^[A-Za-zÀ-ÿ\s]+$/;
+    const frenchWithNumbersPattern = /^[A-Za-z0-9À-ÿ\s',.-]+$/;
     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     const uniqueCinValidator = (control: AbstractControl): Observable<ValidationErrors | null> => {
@@ -137,8 +140,8 @@ export class RequestFormComponent implements OnInit {
       requestStatus: [{ value: this.bundle['form.statusInProgress'] || 'قيد الإدخال', disabled: true }],
       firstName: ['', [Validators.required, Validators.pattern(arabicPattern)]],
       lastName: ['', [Validators.required, Validators.pattern(arabicPattern)]],
-      firstNameFr: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÿ\s',.-]+$/)]],
-      lastNameFr: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÿ\s',.-]+$/)]],
+      firstNameFr: ['', [Validators.required, Validators.pattern(frenchPattern)]],
+      lastNameFr: ['', [Validators.required, Validators.pattern(frenchPattern)]],
       birthDate: [null, [Validators.required, ageAtLeast18]],
       placeOfBirth: ['', [Validators.required, Validators.pattern(arabicPattern)]],
       stateCode: ['', [Validators.required]],
@@ -148,8 +151,8 @@ export class RequestFormComponent implements OnInit {
       idIssuePlace: ['', [Validators.required, Validators.pattern(arabicPattern)]],
       phone: ['', [Validators.required, Validators.pattern(/^\d{8}$/)], [uniquePhoneValidator]],
       email: ['', [Validators.required, Validators.pattern(emailPattern)], [uniqueEmailValidator]],
-      address: ['', [Validators.required, Validators.pattern(arabicPattern)]],
-      addressFr: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9À-ÿ\s',.-]+$/)]],
+      address: ['', [Validators.required, Validators.pattern(arabicWithNumbersPattern)]],
+      addressFr: ['', [Validators.required, Validators.pattern(frenchWithNumbersPattern)]],
       delegationCode: ['', [Validators.required]],
       delegationName: [''],
       postalCode: ['', [Validators.required]],

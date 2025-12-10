@@ -164,7 +164,7 @@
       <small class="p-error" *ngIf="form.get('address')?.touched && form.get('address')?.hasError('required')">{{
         bundle.required }}</small>
       <small class="p-error" *ngIf="form.get('address')?.touched && form.get('address')?.hasError('pattern')">{{
-        bundle.arabicOnly }}</small>
+        bundle.arabicWithNumbersOnly }}</small>
     </div>
     <div class="col-12 md:col-6">
       <label class="block mb-2">{{ bundle.addressFr }}</label>
@@ -172,7 +172,7 @@
       <small class="p-error" *ngIf="form.get('addressFr')?.touched && form.get('addressFr')?.hasError('required')">{{
         bundle.required }}</small>
       <small class="p-error" *ngIf="form.get('addressFr')?.touched && form.get('addressFr')?.hasError('pattern')">{{
-        bundle.patternFr }}</small>
+        bundle.frenchWithNumbersOnly }}</small>
     </div>
 
     <div class="col-12 md:col-4">
@@ -229,8 +229,8 @@
         <tr>
           <td>{{row.code}}</td>
           <td>{{row.name}}</td>
-          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'"
-              (click)="selectWilaya(row)" class="select-button"></button></td>
+          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'" (click)="selectWilaya(row)"
+              class="select-button"></button></td>
         </tr>
       </ng-template>
     </p-table>
@@ -269,8 +269,8 @@
         <tr>
           <td>{{row.code}}</td>
           <td>{{row.name}}</td>
-          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'"
-              (click)="selectPostal(row)" class="select-button"></button></td>
+          <td><button pButton type="button" [label]="bundle['button.select'] || 'اختيار'" (click)="selectPostal(row)"
+              class="select-button"></button></td>
         </tr>
       </ng-template>
     </p-table>

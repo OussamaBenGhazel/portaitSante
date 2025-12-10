@@ -48,20 +48,44 @@ export class DocumentsComponent implements OnInit {
   async upload(event: any) {
     if (!this.selectedType) {
       this.messageService.add({ severity: 'warn', summary: this.bundle.warningTitle, detail: this.bundle.selectDocumentTypeRequired });
+      this.resetUploader = false; setTimeout(() => this.resetUploader = true);
       return;
     }
     if (!event.files || event.files.length === 0) {
       this.messageService.add({ severity: 'warn', summary: this.bundle.warningTitle, detail: this.bundle.uploadDocumentRequired });
+      this.resetUploader = false; setTimeout(() => this.resetUploader = true);
       return;
     }
+
     const file: File = event.files[0];
-    const base64 = await this.toBase64(file);
-    const item = { code: this.selectedType.code, libelle: this.selectedType.libelle, contentBase64: base64 };
-    this.uploaded.push(item);
-    sessionStorage.setItem('pendingDocuments', JSON.stringify(this.uploaded));
-    this.selectedType = null;
-    this.resetUploader = false; setTimeout(() => this.resetUploader = true);
-    this.messageService.add({ severity: 'success', summary: this.bundle.successTitle, detail: this.bundle.uploadSuccess });
+
+    // Validate file type - only PDF allowed
+    if (file.type !== 'application/pdf') {
+      this.messageService.add({
+        severity: 'error',
+        summary: this.bundle.errorTitle,
+        detail: this.bundle.invalidFileType
+      });
+      this.resetUploader = false; setTimeout(() => this.resetUploader = true);
+      return;
+    }
+
+    try {
+      const base64 = await this.toBase64(file);
+      const item = { code: this.selectedType.code, libelle: this.selectedType.libelle, contentBase64: base64 };
+      this.uploaded.push(item);
+      sessionStorage.setItem('pendingDocuments', JSON.stringify(this.uploaded));
+      this.selectedType = null;
+      this.resetUploader = false; setTimeout(() => this.resetUploader = true);
+      this.messageService.add({ severity: 'success', summary: this.bundle.successTitle, detail: this.bundle.uploadSuccess });
+    } catch (error) {
+      this.messageService.add({
+        severity: 'error',
+        summary: this.bundle.errorTitle,
+        detail: this.bundle.fileUploadError
+      });
+      this.resetUploader = false; setTimeout(() => this.resetUploader = true);
+    }
   }
 
   toBase64(file: File): Promise<string> {

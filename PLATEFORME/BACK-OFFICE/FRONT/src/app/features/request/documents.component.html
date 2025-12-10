@@ -2,11 +2,11 @@
   <p-toast position="top-right"></p-toast>
   <h3 class="text-primary mb-4">{{ bundle.uploadDocumentsTitle }}</h3>
   <div class="doc-controls">
-    <p-dropdown [options]="types" optionLabel="libelle" [(ngModel)]="selectedType" [filter]="true" [showClear]="true"
+    <p-dropdown [options]="types" optionLabel="libelle" [(ngModel)]="selectedType" [showClear]="true"
       [placeholder]="bundle.selectDocumentType">
     </p-dropdown>
-    <p-fileUpload *ngIf="resetUploader" name="doc" mode="basic" accept="application/pdf" [customUpload]="true"
-      [auto]="true" (uploadHandler)="upload($event)" [chooseLabel]="bundle.upload"></p-fileUpload>
+    <p-fileUpload *ngIf="resetUploader" name="doc" mode="basic" [customUpload]="true" [auto]="true"
+      (uploadHandler)="upload($event)" [chooseLabel]="bundle.upload"></p-fileUpload>
   </div>
 
   <p-table class="doc-table" [value]="uploaded" [paginator]="false">
